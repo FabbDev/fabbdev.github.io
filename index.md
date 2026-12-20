@@ -1,4 +1,5 @@
 ---
+layout: page
 seo:
     type: Corporation
     links:
@@ -28,7 +29,7 @@ We aim for simple and maintainable solutions that fit your audience and budget.
 
 ### Backend
 
-We focus on the Drupal 8 open source content management framework as the toolkit to build the backbone of your site,
+We focus on the Drupal open source content management framework as the toolkit to build the backbone of your site,
 with its wealth of third party modules, mature release and security process, and powerful new features being released
 every 6 months. With over 17 years of combined Drupal experience between us, we're active members of the community that
 works hard to ensure that the pieces which make up your site are embraced, tested and improved.
@@ -80,8 +81,6 @@ Technology should work for you - not the other way around!
 
 If any of this sounds interesting to you, or if you'd just like to talk about your needs, please get in touch with us.
 
- [![Drupal Association Organization Member](assets/image/Drupal_Association_org_memb_217.png)](https://www.drupal.org/fabb)
- 
 - Email: <info@fabbdev.com> or use the form provided below
 - Call us on:
   - +44&nbsp;(0)7367&nbsp;440&nbsp;337
