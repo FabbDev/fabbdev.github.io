@@ -5,14 +5,16 @@
 
     {% seo %}
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#157878">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
-    <script type="text/javascript" src="{{ '/assets/js/menu.js?v=' | append: site.github.build_revision | relative_url }}"></script>
 </head>
 <body>
 <header role="banner">
     <h1>{{ page.title | default: site.title }}</h1>
+    {% if page.url == '/' and site.tagline %}<p class="tagline">{{ site.tagline }}</p>{% endif %}
 </header>
 
 <main role="main">
@@ -23,17 +25,5 @@
     &copy; 2018–{{ 'now' | date: "%Y" }} FABB Ltd. Registered company number: 11475659<br>
     <address>1st Floor 8 Bridle Close, Kingston Upon Thames, United Kingdom, KT1 2JW</address>
 </footer>
-
-{% if site.google_analytics %}
-<script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', '{{ site.google_analytics }}', 'auto');
-    ga('send', 'pageview');
-</script>
-{% endif %}
 </body>
 </html>

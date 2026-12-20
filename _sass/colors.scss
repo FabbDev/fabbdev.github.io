@@ -1,19 +1,64 @@
-$bg-color: #FFFFFF;
-$footer-color: #666666;
-$footer-border-color: #000000;
-$link-color: #666666;
-$link-hover-color: #000000;
-$link-border-color: #666666;
-$h-border-color: #000000;
+// Each colour is a (light, dark) pair, output as a CSS custom property so it
+// follows the visitor's colour scheme. Use the Sass variables below, not the
+// pairs; they're var() references, so Sass colour functions won't work on them.
+$color-schemes: (
+  bg-color: (#FFFFFF, #121212),
+  text-color: (#000000, #EEEEEE),
+  footer-color: (#666666, #AAAAAA),
+  tagline-color: (#666666, #AAAAAA),
+  footer-border-color: (#000000, #EEEEEE),
+  link-color: (#666666, #AAAAAA),
+  link-hover-color: (#000000, #FFFFFF),
+  link-border-color: (#666666, #AAAAAA),
+  h-border-color: (#000000, #EEEEEE),
 
-$nav-border-color: #CCCCCC;
+  nav-border-color: (#CCCCCC, #444444),
 
-$form-border-optional-color: #000000;
-$form-border-required-color: #000000;
-$form-label-color: #666666;
-$form-button-background-color: #EEEEEE;
-$form-button-background-hover-color: #AAAAAA;
-$form-button-color: #000000;
-$form-button-hover-color: #EFEFEF;
-$form-button-border-color: #000000;
-$form-button-border-hover-color: #333333;
+  form-border-optional-color: (#000000, #EEEEEE),
+  form-border-required-color: (#000000, #EEEEEE),
+  form-label-color: (#666666, #AAAAAA),
+  form-button-background-color: (#EEEEEE, #2A2A2A),
+  form-button-background-hover-color: (#000000, #EEEEEE),
+  form-button-color: (#000000, #EEEEEE),
+  form-button-hover-color: (#FFFFFF, #121212),
+  form-button-border-color: (#000000, #EEEEEE),
+  form-button-border-hover-color: (#000000, #EEEEEE),
+  focus-color: (#000000, #FFFFFF),
+);
+
+:root {
+  color-scheme: light dark;
+
+  @each $name, $colors in $color-schemes {
+    --#{$name}: #{nth($colors, 1)};
+  }
+
+  @media (prefers-color-scheme: dark) {
+    @each $name, $colors in $color-schemes {
+      --#{$name}: #{nth($colors, 2)};
+    }
+  }
+}
+
+$bg-color: var(--bg-color);
+$text-color: var(--text-color);
+$footer-color: var(--footer-color);
+$tagline-color: var(--tagline-color);
+$footer-border-color: var(--footer-border-color);
+$link-color: var(--link-color);
+$link-hover-color: var(--link-hover-color);
+$link-border-color: var(--link-border-color);
+$h-border-color: var(--h-border-color);
+
+$nav-border-color: var(--nav-border-color);
+
+$form-border-optional-color: var(--form-border-optional-color);
+$form-border-required-color: var(--form-border-required-color);
+$form-label-color: var(--form-label-color);
+$form-button-background-color: var(--form-button-background-color);
+$form-button-background-hover-color: var(--form-button-background-hover-color);
+$form-button-color: var(--form-button-color);
+$form-button-hover-color: var(--form-button-hover-color);
+$form-button-border-color: var(--form-button-border-color);
+$form-button-border-hover-color: var(--form-button-border-hover-color);
+$focus-color: var(--focus-color);

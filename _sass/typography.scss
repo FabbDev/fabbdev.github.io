@@ -1,8 +1,14 @@
 html {
   font-size: 1.2em;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
+  background-color: $bg-color;
+  color: $text-color;
   line-height: 1.5em;
   font-family: "CooperHewitt Book", sans-serif;
 }
@@ -19,11 +25,13 @@ h1 {
   font-size: 1.4em;
   line-height: 1.8em;
   text-align: center;
-  padding: 2em 0;
   margin: 0;
   font-family: "CooperHewitt Semibold", sans-serif;
-  border-bottom: 1px solid $h-border-color;
-  border-top: 1px solid $h-border-color;
+}
+
+.tagline {
+  margin: 0.5em 0 0;
+  color: $tagline-color;
 }
 
 h2 {
@@ -101,4 +109,12 @@ a {
     color: $link-hover-color;
     border-bottom: 0;
   }
+}
+
+// Make keyboard focus clearly visible on all interactive elements. The
+// button selector outranks normalize's button:-moz-focusring.
+:focus-visible,
+button:focus-visible {
+  outline: 2px solid $focus-color;
+  outline-offset: 2px;
 }

@@ -13,13 +13,16 @@ layout: default
 {{ content }}
 
 <form method="POST" action="https://formspree.io/info@fabbdev.com">
+  <input type="hidden" name="_subject" value="Enquiry from fabbdev.com">
+  <!-- Honeypot: Formspree discards submissions that fill this in. -->
+  <input class="honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="input-wrapper">
     <label for="email">Your email</label>
-    <input id="email" type="email" name="email" required="required">
+    <input id="email" type="email" name="email" autocomplete="email" required="required">
   </div>
   <div class="input-wrapper">
     <label for="telephone">Phone number (optional)</label>
-    <input id="telephone" type="tel" name="phone">
+    <input id="telephone" type="tel" name="phone" autocomplete="tel">
   </div>
   <div class="textarea-wrapper">
     <label for="message">Your message</label>

@@ -1,3 +1,9 @@
 title: FABB
 exclude: ['README.md', 'styleguide.md', 'docker-compose.yml', 'vendor', 'Gemfile', 'Gemfile.lock', '.idea', 'scripts', 'README.github.md', 'CLAUDE.md', 'flake.nix', 'flake.lock']
 repository: 'FabbDev/fabbdev.github.io'
+url: 'https://www.fabbdev.com'
+description: >-
+  FABB is a two-person Drupal studio building effective, accessible and
+  maintainable websites for commercial and not-for-profit organisations.
+lang: en-GB
+tagline: 'Effective, accessible and maintainable websites'
